@@ -35,7 +35,7 @@ The current version is the supported release. The previous version remains avail
 **A**: Typically, none, but if you are blocking outbound traffic to the Internet then `TCP:9012` and `TCP:9013`.  If you choose to install Relay within a DMZ, then you will also need to open inbound traffic for all ports used by Agents (default: 3100-3111).
 
 **Q**: How do I update the Relay software?<br>
-**A**: You can upgrade a Relay from Solution Manager, or upgrade the Windows Service manually by stopping the service, overwriting the executable with the new version, and restarting the service. See [Upgrade a Relay from Solution Manager](#upgrade-a-relay-from-solution-manager) and [Upgrade Primary/Standby Relay Instance](#upgrade-primarystandby-relay-instance). To upgrade a Relay that runs in Docker, see [Relay container image](https://help.smatechnologies.com/opcon/core/installation/relay-deployment#relay-container-image).
+**A**: You can upgrade a Relay that runs as a Windows Service or a Linux service from Solution Manager, or upgrade the Windows Service manually by stopping the service, overwriting the executable with the new version, and restarting the service. See [Upgrade a Relay from Solution Manager](#upgrade-a-relay-from-solution-manager) and [Upgrade Primary/Standby Relay Instance](#upgrade-primarystandby-relay-instance). A Relay that runs in Docker is upgraded by pulling a new image tag and recreating the container. See [Upgrade a Relay in Docker](#upgrade-a-relay-in-docker).
 
 ### Known Issues
 * Requires a Relay *per* OpCon instance.  For example, if you have a production and development instance of OpCon, then you would need to install two (2) relays. As of the Relay 24.3.2 release, multiple instances of Relay can be installed on the same Windows OS. Please see instructions below.
@@ -120,7 +120,9 @@ You can generate this token by logging into Solution Manager as a user like ocad
 5. You can now choose to **Exit** the install dialog or just close the window.
 
 ### Upgrade a Relay from Solution Manager
-You can upgrade a Relay to a newer version from Solution Manager when an upgrade is available. You must have the OCADM role.
+You can upgrade a Relay that runs as a Windows Service or a Linux service to a newer version from Solution Manager when an upgrade is available. You must have the OCADM role.
+
+Do not use this procedure for a Relay that runs in Docker. See [Upgrade a Relay in Docker](#upgrade-a-relay-in-docker).
 
 1. In Solution Manager, go to **Library** > **Relays / NetComs**.
 2. In the **Relays** grid, select the Relay you want to upgrade. The **Upgrade** button is only enabled if the Relay is in Communicating or Standby status and an upgrade is available for the Relay version.
@@ -129,6 +131,13 @@ You can upgrade a Relay to a newer version from Solution Manager when an upgrade
 5. Select the **Save** button. The upgrade begins and the dialog closes.
 
 For more information, see [Managing relays](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Library/Relays/Managing-Relays).
+
+### Upgrade a Relay in Docker
+To upgrade a Relay that runs in Docker, pull the new image tag (`smatechnologies/opcon-relay:<version>`), and then remove and recreate the container with the same `/app/config` volume and environment variables. The Relay keeps its registration because the registration is stored on the persistent configuration volume.
+
+An upgrade started from Solution Manager inside a container is lost when the container is recreated, so always upgrade a Relay in Docker by changing the image tag.
+
+For more information, see [Relay container image](https://help.smatechnologies.com/opcon/core/installation/relay-deployment#relay-container-image).
 
 ### Upgrade Primary/Standby Relay Instance
 The following steps upgrade a Relay that runs as a Windows Service by replacing the executable.
