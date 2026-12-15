@@ -5,6 +5,8 @@ hide_title: true
 The Relay (NetComApi) utility provides communication for our **OpCon Relay** cloud offering.  
 
 This is accomplished by relaying traffic from/to the Agents internal to a customer network with the customer's cloud instance(s).
+
+The Relay runs as a Windows Service, as a native Linux service (systemd), or in a Docker container. All three run the same Relay software and use the same `SMANetComRelay.ini` settings. The installation, uninstall, and manual upgrade instructions on this page apply to the Windows Service. To run the Relay on Linux or in Docker, see [Relay Deployment on Docker and Linux](https://help.smatechnologies.com/opcon/core/installation/relay-deployment).
 ### Diagram
 ![](../static/img/Relay_Diagram_20260426.png)
 ### Download
@@ -14,12 +16,17 @@ https://github.com/smatechnologies/opcon-web-installer/releases/latest
 or directly from our SFTP server at: 
 https://files.smatechnologies.com/files/OpCon%20Releases/Relay.
 
+For Docker, the Relay container image is published on Docker Hub as [`smatechnologies/opcon-relay`](https://hub.docker.com/r/smatechnologies/opcon-relay). The image is public, so no registry credentials are required. See [Relay container image](https://help.smatechnologies.com/opcon/core/installation/relay-deployment#relay-container-image).
+
+### Release Notes
+Relay release notes are published in the [OpCon release notes](https://help.smatechnologies.com/opcon/core/release-notes). A Relay-only release has its own entry, for example [Relay 26.3.1](https://help.smatechnologies.com/opcon/core/release-notes#relay-2631). Relay 26.3.1 is available for Windows, Linux, and Docker and requires OpCon 26.3.0 or higher.
+
 ### Supported Versions
 The current version is the supported release. The previous version remains available during the upgrade window.
 
 ### FAQs
-**Q**: What versions of Windows OS are supported?<br>
-**A**: All versions of Windows Server currently supported by Microsoft.
+**Q**: What operating systems are supported?<br>
+**A**: For the Windows Service, all versions of Windows Server currently supported by Microsoft. The Relay also runs on Linux (`linux-x64`) as a native service and in a Docker container. See [Relay Deployment on Docker and Linux](https://help.smatechnologies.com/opcon/core/installation/relay-deployment).
 
 **Q**: What specifications should the machine have that is running Relay?<br>
 **A**: We suggest 2-4 vcpu, 8-16GB of RAM, and at least 64GB of storage (OS & Logs).
@@ -28,10 +35,9 @@ The current version is the supported release. The previous version remains avail
 **A**: Typically, none, but if you are blocking outbound traffic to the Internet then `TCP:9012` and `TCP:9013`.  If you choose to install Relay within a DMZ, then you will also need to open inbound traffic for all ports used by Agents (default: 3100-3111).
 
 **Q**: How do I update the Relay software?<br>
-**A**: Currently you must manually stop the service, overwrite the executable with the new version, and restart the service.  In a future release, automatic updating will be implemented.
+**A**: You can upgrade a Relay that runs as a Windows Service or a Linux service from Solution Manager, or upgrade the Windows Service manually by stopping the service, overwriting the executable with the new version, and restarting the service. See [Upgrade a Relay from Solution Manager](#upgrade-a-relay-from-solution-manager) and [Upgrade Primary/Standby Relay Instance](#upgrade-primarystandby-relay-instance). A Relay that runs in Docker is upgraded by pulling a new image tag and recreating the container. See [Upgrade a Relay in Docker](#upgrade-a-relay-in-docker).
 
 ### Known Issues
-* Currently will *only install and run on a Windows OS*
 * Requires a Relay *per* OpCon instance.  For example, if you have a production and development instance of OpCon, then you would need to install two (2) relays. As of the Relay 24.3.2 release, multiple instances of Relay can be installed on the same Windows OS. Please see instructions below.
 * When configuring the Agent in OpCon to use Relay (NetComName) and the Relay and Agent are on the same Windows Server machine, you **SHOULD NOT** use `127.0.0.1` as the IP Address.  *Instead you should use the actual name of the server or the actual IP Address of the server*.
 
@@ -113,7 +119,29 @@ You can generate this token by logging into Solution Manager as a user like ocad
 4. You will see the install dialogue confirm successful remove of the Relay services.
 5. You can now choose to **Exit** the install dialog or just close the window.
 
+### Upgrade a Relay from Solution Manager
+You can upgrade a Relay that runs as a Windows Service or a Linux service to a newer version from Solution Manager when an upgrade is available. You must have the OCADM role.
+
+Do not use this procedure for a Relay that runs in Docker. See [Upgrade a Relay in Docker](#upgrade-a-relay-in-docker).
+
+1. In Solution Manager, go to **Library** > **Relays / NetComs**.
+2. In the **Relays** grid, select the Relay you want to upgrade. The **Upgrade** button is only enabled if the Relay is in Communicating or Standby status and an upgrade is available for the Relay version.
+3. Select the **Upgrade** button. The Upgrade Relay dialog is displayed with the current version and a list of available versions.
+4. From the **Select Relay** list, select the version you want to install.
+5. Select the **Save** button. The upgrade begins and the dialog closes.
+
+For more information, see [Managing relays](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Library/Relays/Managing-Relays).
+
+### Upgrade a Relay in Docker
+To upgrade a Relay that runs in Docker, pull the new image tag (`smatechnologies/opcon-relay:<version>`), and then remove and recreate the container with the same `/app/config` volume and environment variables. The Relay keeps its registration because the registration is stored on the persistent configuration volume.
+
+An upgrade started from Solution Manager inside a container is lost when the container is recreated, so always upgrade a Relay in Docker by changing the image tag.
+
+For more information, see [Relay container image](https://help.smatechnologies.com/opcon/core/installation/relay-deployment#relay-container-image).
+
 ### Upgrade Primary/Standby Relay Instance
+The following steps upgrade a Relay that runs as a Windows Service by replacing the executable.
+
 1. Download the new release file **SMANetComRelay.exe**.
 2. Click on Start and type "Services" to launch the service manager window.
 3. Scroll down the list of services, right-click on "OpCon Relay" and "Stop" the service.
