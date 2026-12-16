@@ -9,14 +9,19 @@ title: 'Home'
 
 | Release Date | Name | Type | Release Notes |
 |:---:|:---:|:---:|:---:|
+| December 16, 2026 | Deploy 26.0.7 | Product | [Release Notes](https://help.smatechnologies.com/opcon/deploy/release-notes) |
+| December 15, 2026 | VMWare Connector 27.0.0 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/vmware/release-notes) |
+| December 15, 2026 | Fiserv DNA Connector 26.0.1 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/fiserv-dna/release-notes) |
+| December 14, 2026 | RPA Agent 1.3.1 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/opcon-rpa/release-notes) |
+| December 8, 2026 | Webservices Connector 26.4.0 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/webservices/release-notes) |
+| December 7, 2026 | OpCon MFT 3.13.10 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/opconmft/release-notes) |
 | December 7, 2026 | OpCon 26.0.6 | On-Prem | [Release Notes](https://help.smatechnologies.com/opcon/core/v26.0/release-notes#opcon-2606) |
 | December 7, 2026 | OpCon 25.0.8 | On-Prem | [Release Notes](https://help.smatechnologies.com/opcon/core/v25.0/release-notes#opcon-2508) |
-| December 6, 2026 | Webservices Connector 26.3 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/webservices/release-notes) |
 | December 6, 2026 | Episys (RSJ) Connector 26.00.00 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/episys/release-notes) |
 | December 4, 2026 | JBoss Connector 26.2.1 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/jboss/release-notes) |
 | December 4, 2026 | ServiceNow Connector 26.2 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/servicenow/release-notes) |
 | December 3, 2026 | Azure Webservices ACS 26.0.1 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/webservices-acs/release-notes) |
-| December 2, 2026 | Deploy 27.0.0 | Product | [Release Notes](https://help.smatechnologies.com/opcon/deploy/release-notes) |
+| November 23, 2026 | OpCon RPA Plugin 1.3.0 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/opcon-rpa/release-notes) |
 | November 18, 2026 | Relay 26.3.1 | Utility | [Release Notes](https://help.smatechnologies.com/opcon/core/release-notes#relay-2631) |
 | November 16, 2026 | OpCon Fall 26 | Cloud | [Release Notes](https://help.smatechnologies.com/opcon/core/release-notes) |
 | November 9, 2026 | CommVault Connector 26.0.1 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/commvault/release-notes) |
@@ -25,9 +30,6 @@ title: 'Home'
 | November 4, 2026 | SQL Agent 23.0.0 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/sql/release-notes) |
 | November 4, 2026 | Windows Agent 26.0.0 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/windows/release-notes) |
 | November 3, 2026 | FICS Connector 26.0.2 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/fics/release-notes) |
-| October 30, 2026 | Deploy 26.0.5 | Product | [Release Notes](https://help.smatechnologies.com/opcon/deploy/release-notes) |
-| October 15, 2026 | RPA Agent 1.3.0 | Agent | [Release Notes](https://help.smatechnologies.com/opcon/agents/opcon-rpa/release-notes) |
-| October 13, 2026 | ServiceNow Connector 26.1.0 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/servicenow/release-notes) |
 
 ## OpCon Cloud Releases
 
@@ -140,8 +142,3 @@ On-Prem releases are supported for 3 years from the date of release. Releases th
 </tr>
 </tbody>
 </table>
-
-
-
-
-
