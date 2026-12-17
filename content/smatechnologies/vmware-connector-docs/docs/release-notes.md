@@ -10,6 +10,45 @@ tags:
 
 # VMWare Connector release notes
 
+## 27
+
+### 27.0.0
+
+This is a redevelopment of the VMWare connector removing the vim25 library and replacing it with calls to the standard VMWare Rest-API.
+At the same time the Java version ahs been upgraded to Java 17.
+
+The Interface between the UI components (EM job sub-type and SM ACS job type) remains the same.
+
+Please note that here is a change in the configuration as this now points to the Rest-API and supports the use of CA-issued certificates
+if that is required.
+
+The VMWare Rest-API has two specific flavors vSphere and ESXi and this needs to selected in the configuration so the connector understands which 
+Rest-API to use.
+
+The following VMWare versions are supported:
+
+| VMWARE_TARGET | Server | Version |
+|---|---|---|
+| `VCENTER` | vCenter Server | 8.0 or later |
+| `VCENTER` snapshots | vCenter Server | 8.0 Update 1 or later |
+| `ESXI` | Standalone ESXi host | 8.0 Update 1 or later |
+
+### What's new
+
+:eight_spoked_asterisk: **CON-2961**: Redeveloped the connector to support the VMWare Rest-API providing support for current VMWare environments.
+
+### 21.0
+
+### What's new
+
+:white_check_mark: The connector executable was renamed to `vmware.exe`. The Enterprise Manager sub-type builds its command line from this name, so the **VMWarePath** global property must contain the directory that holds it. Refer to [Configure the VMWarePath global property](installation.md#configure-the-vmwarepath-global-property).
+
+### 21.0
+
+### What's new
+
+The VMWare Connector supports two sub-type options:
+
 ## 21
 
 ### 21.0.1

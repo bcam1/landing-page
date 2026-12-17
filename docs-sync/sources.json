@@ -4,9 +4,9 @@
     "opcon-docs": {
       "repo": "smatechnologies/opcon-docs",
       "ref": "origin/main",
-      "commit": "84277e48e4e98afe4355ee707413919ac304ceed",
-      "committed": "2026-12-07T12:11:08-06:00",
-      "content": "docs=0948ade12ace32f0cfcaea1a7013ace8cb7054c8 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=2f0d7e60d4af32c62e1518ba50519a5026146fe6 versioned_docs=b6f308395f43697f77597a724e1a0a1ae5cd563d versioned_sidebars=e5a86b51279f423bb30ce8d4510b0410bffd55fe versions.json=5bb990649b080cd79a8966464ee7c8bae4e2b85c",
+      "commit": "088a35395aa7bea5bf219a4aeab46f094e8e2be0",
+      "committed": "2026-12-15T08:48:28-06:00",
+      "content": "docs=240932d3b09944dbf5201d79fc10d583f80f60c4 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=479707b9aa504e045be6339ab3700169db1bbacb versioned_docs=b6f308395f43697f77597a724e1a0a1ae5cd563d versioned_sidebars=e5a86b51279f423bb30ce8d4510b0410bffd55fe versions.json=5bb990649b080cd79a8966464ee7c8bae4e2b85c",
       "format": "md",
       "versions": [
         "26.0",
@@ -26,9 +26,9 @@
     "opcon-deploy-docs": {
       "repo": "smatechnologies/opcon-deploy-docs",
       "ref": "origin/main",
-      "commit": "90dc37e05fcfba2c73692a01226362974644a481",
-      "committed": "2026-12-02T14:00:26+01:00",
-      "content": "docs=bb0686d168e57431388bf9aa53f7e185872f32f9 static=c42435f7630bc54afcddd6725c52833f4c55782f sidebars.js=f4c98ea67b5611a1ee3b8ecdbf0381c51ab356ba",
+      "commit": "7d36ab4c4c3d65ad84a9b67d0da5b9e68baa2c2c",
+      "committed": "2026-12-14T06:59:38-06:00",
+      "content": "docs=971528280573a37a22263af2ea41196f69bef713 static=c42435f7630bc54afcddd6725c52833f4c55782f sidebars.js=f4c98ea67b5611a1ee3b8ecdbf0381c51ab356ba",
       "format": "mdx"
     },
     "docs-contributor-guide": {
@@ -130,9 +130,9 @@
     "opcon-rpa-docs": {
       "repo": "smatechnologies/opcon-rpa-docs",
       "ref": "origin/main",
-      "commit": "4e4057ab25ea9c7931d10603ca483cd3cf2fdd1d",
-      "committed": "2026-11-23T10:44:12-06:00",
-      "content": "docs=508aba422df0a970f154e4765cdd7d2ac77d3240 static=d8ba9255f9e5422d501e7201e1098877da24b9c7 sidebars.js=ea4cfecb5dcc5088d2b9f6f2e72ef29b928db636",
+      "commit": "dd0c6c024846b317a0dccb4a509fe59a45f2ac1c",
+      "committed": "2026-12-15T07:51:38-06:00",
+      "content": "docs=e7a3f776dada0c12cbddff7eac73acdc9c390640 static=d8ba9255f9e5422d501e7201e1098877da24b9c7 sidebars.js=ea4cfecb5dcc5088d2b9f6f2e72ef29b928db636",
       "format": "mdx"
     },
     "os2200-agent-docs": {
@@ -194,9 +194,9 @@
     "windows-agent-docs": {
       "repo": "smatechnologies/windows-agent-docs",
       "ref": "origin/main",
-      "commit": "23d8ee23335f3f0459b9953bb39234c8c4c5c1a7",
-      "committed": "2026-12-01T13:26:33-06:00",
-      "content": "docs=54ff2ff930e68661106981c86c8cc69da4faf9e5 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=73017ee19c31aa611f6210c1b0838965e1c8e427",
+      "commit": "dcc88fcda35ae6dbfd1e634535b847e11b2c80ca",
+      "committed": "2026-12-16T10:01:57-06:00",
+      "content": "docs=dd99447fb727bb1ad392da2656bc1549e3b70b3f static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=73017ee19c31aa611f6210c1b0838965e1c8e427",
       "format": "md"
     },
     "zos-agent-docs": {
@@ -282,17 +282,17 @@
     "fics-connector-docs": {
       "repo": "smatechnologies/fics-connector-docs",
       "ref": "origin/main",
-      "commit": "d81d44825b358dd6d84ae7f67ee136874114d926",
-      "committed": "2026-10-22T13:59:10-05:00",
-      "content": "docs=0d60af1a5501515754611920297b8f4a244bc85e static=8fad4de7d0da5cc436555eed70fc1d0b0ce9fa03 sidebars.js=99194cba62e7d65b6a4ba2c6af20b50f440c9e2a",
+      "commit": "f0f6f802bbd41728a9dad47eb68cebc7e702427c",
+      "committed": "2026-12-15T07:55:53-06:00",
+      "content": "docs=0ff49bd572535e0b13d6f1eb9fbf443b16c6a2b3 static=8fad4de7d0da5cc436555eed70fc1d0b0ce9fa03 sidebars.js=99194cba62e7d65b6a4ba2c6af20b50f440c9e2a",
       "format": "mdx"
     },
     "dna-connector-docs": {
       "repo": "smatechnologies/dna-connector-docs",
       "ref": "origin/main",
-      "commit": "352dbbe5c9fdb76bddfcc1b63ef7025eebbd7bee",
-      "committed": "2026-10-22T13:57:55-05:00",
-      "content": "docs=dd161a15821c408ff7105c169c8a3152b612656b static=cde0a4303d62c795714316719b8039578023a252 sidebars.js=9a4e0ed2161d64d1060ac059602f65067c64a0e8",
+      "commit": "61d2ae38dd423e028ad9f05ae294fd763b579a81",
+      "committed": "2026-12-17T11:13:00-06:00",
+      "content": "docs=e11d7ffc5fefab8fa8f020d288c9ba2353dfbdf5 static=cde0a4303d62c795714316719b8039578023a252 sidebars.js=9a4e0ed2161d64d1060ac059602f65067c64a0e8",
       "format": "mdx"
     },
     "easyvista-connector-docs": {
@@ -370,17 +370,17 @@
     "vmware-connector-docs": {
       "repo": "smatechnologies/vmware-connector-docs",
       "ref": "origin/main",
-      "commit": "4e3811d72b6a72a3d0fafae6dd20679b0304a594",
-      "committed": "2026-10-22T13:54:18-05:00",
-      "content": "docs=3397a9939fa702537fa8932aac9741f63aa89d36 static=3b53ef8e8d85ddeff480f46820e731485c384bcf sidebars.js=33c68d9a1007b77688abebfb2ce62eac77b22ccb",
+      "commit": "ca8821f2b6f8a977ef7789ee28fd49ae03a10554",
+      "committed": "2026-12-14T14:06:32+01:00",
+      "content": "docs=339660ace812d8cbc34284c890c541dff4b57645 static=3b53ef8e8d85ddeff480f46820e731485c384bcf sidebars.js=33c68d9a1007b77688abebfb2ce62eac77b22ccb",
       "format": "mdx"
     },
     "webservices-connector-docs": {
       "repo": "smatechnologies/webservices-connector-docs",
       "ref": "origin/main",
-      "commit": "a9c257d8152ad22d5f1500d7cb39bc7c4cb5165c",
-      "committed": "2026-12-06T12:24:49+01:00",
-      "content": "docs=c30909f521fc9d9957c550f77f101b900fc11188 static=74d9b3d358f2603e4645b60de788b7e0196c1c16 sidebars.js=f3e45519272de9c375af7227167bbbb140b79cd4",
+      "commit": "f2c34431058e015913f15cd9b9604f85d6400735",
+      "committed": "2026-12-09T13:38:38+01:00",
+      "content": "docs=eaaf1aa600f6e5571c911756740098c006962dbb static=74d9b3d358f2603e4645b60de788b7e0196c1c16 sidebars.js=f3e45519272de9c375af7227167bbbb140b79cd4",
       "format": "mdx"
     },
     "wsus-connector-docs": {

@@ -22,6 +22,14 @@ Upgrading the Windows Agent replaces the installed service files with the latest
 * Run the installation media against an existing instance to update it in place
 * Verify port configuration and restart the service after the upgrade completes
 
+:::note
+Starting with version 26.0, you can also upgrade the Windows Agent from Solution Manager, without running the installation media on the agent machine. Refer to [Remote Agent Upgrades](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Remote-Agent-Upgrades). The procedures on this page upgrade the agent with the installation media.
+:::
+
+:::note
+Starting with version 26.0, the Windows Agent runs on .NET 10. The installer checks for the required .NET runtime during the upgrade and installs it if it is not already present. Refer to [Windows Agent .NET Update](https://help.smatechnologies.com/opcon/core/installation/windows-agent-dotnet-update).
+:::
+
 ## When to use
 
 - When a new version of the Windows Agent is available and needs to be applied to an existing installation.

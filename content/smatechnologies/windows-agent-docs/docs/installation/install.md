@@ -22,6 +22,10 @@ The Windows Agent is the OpCon component installed on Windows machines to run sc
 * Configure port numbers, TLS settings, and output file location during installation
 * Register the installed agent as a machine definition in OpCon to begin scheduling jobs
 
+:::note
+Starting with version 26.0, the Windows Agent runs on .NET 10. The installer checks for the required .NET runtime during installation and installs it if it is not already present. Refer to [Windows Agent .NET Update](https://help.smatechnologies.com/opcon/core/installation/windows-agent-dotnet-update).
+:::
+
 ## When to use
 
 - When adding a new Windows machine to an existing OpCon environment for the first time.

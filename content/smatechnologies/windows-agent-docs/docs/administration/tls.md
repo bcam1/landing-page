@@ -22,6 +22,10 @@ The Windows Agent supports TLS 1.2 and TLS 1.3 for encrypted communication with 
 * Configure the TLS certificate serial number in MSLSAM.ini to identify the certificate the agent uses
 * Enable TLS in Advanced Machine Settings in OpCon to match the agent configuration
 
+:::note
+Starting with version 26.0, the Windows Agent can request, receive, and renew its own TLS certificate, with the certificate policy configured in Solution Manager. Refer to [Automatic Certificate Management for Agents](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Automatic-Certificate-Management). The procedures on this page install and configure a certificate manually.
+:::
+
 ## When to use
 
 - When your organization's security policy or compliance requirements mandate encrypted communication between the agent and the OpCon server.

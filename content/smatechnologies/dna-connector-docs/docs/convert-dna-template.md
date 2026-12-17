@@ -12,7 +12,7 @@ tags:
 
 ## What is it?
 
-The Convert DNA Template program (`SMAConvertDNATemplate.exe`) connects to the Fiserv DNA Oracle database, extracts DNA template information, and generates XML files that OpCon's DDI (Data Definition Interface) service imports as OpCon schedules and jobs. Use this program to migrate existing Fiserv DNA templates into OpCon rather than creating each job manually.
+The Convert DNA Template program (`SMAConvertDNATemplate.exe`) connects to the Fiserv DNA Oracle database, extracts DNA template information, and uses the OpCon Rest-API to import the extracted definitions as OpCon schedules and jobs. Use this program to migrate existing Fiserv DNA templates into OpCon rather than creating each job manually.
 
 ## Configure the program
 
@@ -43,6 +43,18 @@ Set the password in `SMAConvertDNATemplate.ini`. Two forms are accepted:
 - **The password itself**, in plain text. If you use this form, remove the password from the file as soon as the conversion is complete.
 :::
 
+### OpCon Connection tab
+
+Use the **OpCon Connection** tab to specify values used for establishing the OpCon Rest-API connection.
+
+| Field | Description |
+|---|---|
+| **API URL** | The URL of the target OpCon system Rest-API server (i.e. servername/api/). |
+| **API Aurthorization Token** | A valid application token that will provide the required authentication. |
+| **Schedule Name Conflist Handling** |  |
+| **Create New Schedule** | Always create a new schedule with each upload. |
+| **Use Existing Schedule** | Use the existing schedule. |
+
 ### Schedule Defaults tab
 
 Use the **Schedule Defaults** tab to specify default values for OpCon schedules created during the conversion. For example, adding a `DNA_` prefix helps visually distinguish converted DNA schedules in the OpCon interface.
@@ -67,6 +79,7 @@ Use the **Schedule Defaults** tab to specify default values for OpCon schedules 
 
 | Field | Description |
 |---|---|
+| **Job Type** | Select the target job type from the drop-down list, **ACS** for Fiserv DNA ACS job definitions or **Windows** for legacy Fiserv DNA job definitions. 
 | **Prefix** | A prefix added to each converted job name. By default, the APPL name and APPL number are used as the OpCon job name. If multiple instances of the same APPL name and number exist in the same schedule, a unique identifier is appended. |
 | **Machine Name** | The name of the OpCon machine (Agent) on which `SMARunDNAJob.exe` runs. |
 | **Machine Group** | Machine group for job assignment. |
@@ -93,7 +106,7 @@ Use the **Parameter Substitutions** tab to define text replacements applied to p
 
 ## Convert APPLs to OpCon jobs
 
-After configuring SMAConvertDNATemplate, connect to the Fiserv DNA database and generate the XML for DDI import.
+After configuring SMAConvertDNATemplate, connect to the Fiserv DNA database and generate the data for import.
 
 To convert APPLs to OpCon jobs, complete the following steps:
 
@@ -109,15 +122,3 @@ To convert APPLs to OpCon jobs, complete the following steps:
 After import, the schedule structure, job definitions, and workflow dependencies are visible in OpCon and ready to run.
 
 ## FAQs
-
-**Q: What happens if the APPL name and number already exist as an OpCon job?**
-
-A: The DDI service creates a new job record. Review existing OpCon schedules before importing to avoid duplicate job definitions.
-
-**Q: Why is my schedule name rejected when I create the DDI file?**
-
-A: OpCon schedule names cannot include special characters. Remove any special characters from the schedule name in the confirmation dialog.
-
-**Q: Where is the DDI hot folder?**
-
-A: The DDI hot folder path is configured in the OpCon server's DDI settings. Contact your OpCon administrator for the path.

@@ -17,17 +17,39 @@ This page lists changes for each Windows Agent release. Each entry is prefixed w
 
 ## 26
 
+### 26.1.0
+
+2026 December
+
+:white_check_mark: **OCAG-1929**: Fixed an issue where Windows Agent file transfers failed with exit code 14007 after about two minutes when the job ran as a user other than the agent service account. The sending agent no longer stops responding while it runs as the job user.
+
+:white_check_mark: **OCAG-1933**: Improved client certificate validation on the Windows Agent JORS TLS listeners when TLSClientValidation is enabled. A client certificate is now accepted only when it passes every validation check.
+
+:white_check_mark: **OCAG-1936**: Fixed an issue where Windows Agent file transfers failed with exit code 14007 when no data was sent for two minutes, for example while a large file was being compressed. Heartbeats from the other agent now keep the transfer connection open.
+
+:white_check_mark: **OCAG-1946**: Fixed an issue where Windows Agent File Transfer jobs did not show their % Completed status and File Watcher jobs did not show their progress status while running.
+
+:white_check_mark: **OCAG-1986**: Fixed an issue where a Windows Agent File Transfer job could stay in Job Running indefinitely when the SMAStatus log file could not be opened, for example when the job ran as a user without access to the agent log folder. Progress reporting no longer blocks the transfer.
+
+:white_check_mark: **OCAG-1987**: Fixed an issue where a Windows Agent File Transfer job with Delete Source File set to Required or Preferred and Start Transfer set to Destination Machine transferred the file but failed with exit code 14099 when deleting the source file.
+
+:white_check_mark: **OCAG-1994**: Fixed an issue where the Windows Agent installer reported that the .NET runtime prerequisite failed when a newer .NET patch was already installed. The prerequisite is now skipped when any .NET 10 patch is present.
+
+:white_check_mark: **OCAG-2000**: The Windows Agent installer no longer installs the end-of-life .NET 8 runtime. .NET 10 is the only required runtime.
+
+:eight_spoked_asterisk: **OCAG-1973**: The Windows Agent installer now installs the latest .NET 10 runtime security patch available when the installer was built.
+
 ### 26.0.0
 
 2026 November
 
 ### What's new
 
-:eight_spoked_asterisk: **OCAG-1167**: Added automatic TLS certificate management for the Windows Agent. Agents can now request, receive, and renew their own TLS certificates automatically, with certificate policy configured centrally from Solution Manager.
+:eight_spoked_asterisk: **OCAG-1167**: Added automatic TLS certificate management for the Windows Agent. Agents can now request, receive, and renew their own TLS certificates automatically, with certificate policy configured centrally from Solution Manager. Refer to [Automatic Certificate Management for Agents](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Automatic-Certificate-Management).
 
-:eight_spoked_asterisk: **OCAG-1247**: Combined the Job Output Retrieval System (JORS) into the Windows Agent service. The separate JORS service is removed during the upgrade, and the agent service now handles both job output retrieval and SMAFT. The Windows Agent also runs on .NET 10 now, which simplifies installation and makes agent restarts faster and more reliable.
+:eight_spoked_asterisk: **OCAG-1247**: Combined the Job Output Retrieval System (JORS) into the Windows Agent service. The separate JORS service is removed during the upgrade, and the agent service now handles both job output retrieval and SMAFT. The Windows Agent also runs on .NET 10 now, which simplifies installation and makes agent restarts faster and more reliable. Refer to [Windows Agent .NET Update](https://help.smatechnologies.com/opcon/core/installation/windows-agent-dotnet-update).
 
-:eight_spoked_asterisk: **OCAG-1323**: Added the ability to remotely upgrade the Windows Agent directly from Solution Manager, without needing to run the installer manually on the agent machine.
+:eight_spoked_asterisk: **OCAG-1323**: Added the ability to remotely upgrade the Windows Agent directly from Solution Manager, without needing to run the installer manually on the agent machine. Refer to [Remote Agent Upgrades](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Remote-Agent-Upgrades).
 
 ## 25
 
