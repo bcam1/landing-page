@@ -1,0 +1,88 @@
+# Docs repos: once a day, checks whether any docs repo has content that content/ has not brought
+# in, and says so in one "Docs repo updates waiting" issue. It changes nothing in the repo.
+#
+#   updates waiting  -> opens the issue, or updates it and comments on it (the daily prompt)
+#   nothing waiting  -> closes the issue
+#
+# The issue links to Sync docs repos, which brings the updates in. Run this check by hand from the
+# Actions tab at any time. See docs-sync/README.md.
+
+name: Check docs repos
+
+on:
+  schedule:
+    # 13:00 UTC: 8 a.m. Central in daylight time, 7 a.m. in standard time.
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+# Shared with docs-sync.yml, so a check never reads the sync branch mid-sync.
+concurrency:
+  group: docs-sync
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  # Optional repository variable: a GitHub login to assign the issue to and mention in its
+  # comments, so the daily prompt reaches that person whatever their watch settings.
+  UPDATES_ASSIGNEE: ${{ vars.UPDATES_ASSIGNEE }}
+  # Optional secret: a read-only token for docs repos that are private (Continuous-GHE). Public
+  # smatechnologies repos are read without one.
+  DOCS_SYNC_TOKEN_CONTINUOUS_GHE: ${{ secrets.DOCS_SYNC_TOKEN_CONTINUOUS_GHE }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # content/ is not needed to compare pins, so the check skips the LFS images and checks out
+      # only what it reads.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            docs-sync
+            app/docusaurus.config.js
+          sparse-checkout-cone-mode: false
+
+      # Compare against what is already synced, not just main: updates waiting on the sync
+      # branch are not "not synced yet".
+      - name: Check out the sync branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git rev-parse --verify --quiet origin/sync/docs-repos >/dev/null; then
+            git checkout -q -B sync/docs-repos origin/sync/docs-repos
+            git merge --no-edit -q origin/main
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the docs repos
+        id: check
+        run: |
+          set +e
+          node docs-sync/scripts/sync.mjs --check --report "$RUNNER_TEMP/pending.json"
+          rc=$?
+          echo "failed=$([ $rc -eq 0 ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+
+      - name: Update the updates issue
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FAILED: ${{ steps.check.outputs.failed }}
+        run: |
+          flags=""
+          [ "$FAILED" = "true" ] && flags="--sync-failed"
+          node docs-sync/scripts/updates-issue.mjs --event check --run "$RUN_URL" --pending "$RUNNER_TEMP/pending.json" $flags
+
+      - name: Fail the run if a docs repo could not be checked
+        if: steps.check.outputs.failed == 'true'
+        run: |
+          echo "::error::Some docs repos could not be checked. See the Check the docs repos step."
+          exit 1

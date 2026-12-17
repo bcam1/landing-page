@@ -1,0 +1,459 @@
+{
+  "$comment": "Written by docs-sync/scripts/sync.mjs: what content/ holds from each docs repo. Do not edit by hand.",
+  "repos": {
+    "opcon-docs": {
+      "repo": "smatechnologies/opcon-docs",
+      "ref": "origin/main",
+      "commit": "84277e48e4e98afe4355ee707413919ac304ceed",
+      "committed": "2026-12-07T12:11:08-06:00",
+      "content": "docs=0948ade12ace32f0cfcaea1a7013ace8cb7054c8 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=2f0d7e60d4af32c62e1518ba50519a5026146fe6 versioned_docs=b6f308395f43697f77597a724e1a0a1ae5cd563d versioned_sidebars=e5a86b51279f423bb30ce8d4510b0410bffd55fe versions.json=5bb990649b080cd79a8966464ee7c8bae4e2b85c",
+      "format": "md",
+      "versions": [
+        "26.0",
+        "25.0",
+        "23.0",
+        "22.0"
+      ]
+    },
+    "wripple-docs": {
+      "repo": "smatechnologies/wripple-docs",
+      "ref": "origin/main",
+      "commit": "c7d50dc530c817f24b5c0a8ff54e44ee9c92c8eb",
+      "committed": "2025-01-10T08:32:25-06:00",
+      "content": "docs=f5024ced5f5402320013f43960b59618a3a4290c static=986e6c6857b0d2e51dc51a8db5c4fe3ac13f1bf3 sidebars.js=6b381c4b856e79a3f9ef167f5467c0c62f18feee",
+      "format": "mdx"
+    },
+    "opcon-deploy-docs": {
+      "repo": "smatechnologies/opcon-deploy-docs",
+      "ref": "origin/main",
+      "commit": "90dc37e05fcfba2c73692a01226362974644a481",
+      "committed": "2026-12-02T14:00:26+01:00",
+      "content": "docs=bb0686d168e57431388bf9aa53f7e185872f32f9 static=c42435f7630bc54afcddd6725c52833f4c55782f sidebars.js=f4c98ea67b5611a1ee3b8ecdbf0381c51ab356ba",
+      "format": "mdx"
+    },
+    "docs-contributor-guide": {
+      "repo": "smatechnologies/docs-contributor-guide",
+      "ref": "origin/main",
+      "commit": "e1ec3285d14805bd03d6753f5fc81eb998592978",
+      "committed": "2025-08-20T08:44:26-05:00",
+      "content": "docs=c0fdb66df2c29c3e3a5f32f198efb1092cd3dccd static=8b5eb757520e5f7b56a98e3e06f102b481ce8291 sidebars.js=24032902b44883d85abcf0c19c2dded9d6b61fbe",
+      "format": "mdx"
+    },
+    "opcon-mft-training": {
+      "repo": "smatechnologies/opcon-mft-training",
+      "ref": "origin/main",
+      "commit": "963ca0698bcb482d9f898dff77fd354fb01d6af6",
+      "committed": "2024-06-12T11:53:21-05:00",
+      "content": "docs=2d695faedf9d70f613db51e808c47b9ea52b059a static=c85ed67f4ea6149819e9e5f2ba71c14f3a4c58c6 sidebars.js=dd4714687b8b56d2e11d7f4a2c1e281e3235b40f",
+      "format": "mdx"
+    },
+    "vc-rpa-training-guide": {
+      "repo": "smatechnologies/vc-rpa-training-guide",
+      "ref": "origin/main",
+      "commit": "e9ba064f251c6b233ba17e5c45bb335ca9ea17a8",
+      "committed": "2026-07-16T13:49:02-05:00",
+      "content": "docs=cb26983e361d8ad27d00ae769e33006b7bd64c8e static=83ef95e869bdc6f99d78e30e42c8b2d0a015968e sidebars.js=d1f24543e50b182a288350b9efaaf2ff2ed0cd51",
+      "format": "md"
+    },
+    "guidewire-agent-docs": {
+      "repo": "smatechnologies/guidewire-agent-docs",
+      "ref": "origin/main",
+      "commit": "cd4452698f294e9422d433f027c84a7b573ff32e",
+      "committed": "2026-10-22T13:59:19-05:00",
+      "content": "docs=facf5a44aba6fd44e3b6bc731abfc8f8b8db0477 static=7fcf6078d787f5db9991058ee9220490012db062 sidebars.js=57e08e583ffe65af91ecb5d024a0b7026ecac2ac",
+      "format": "md"
+    },
+    "ibm-i-agent-1801-docs": {
+      "repo": "smatechnologies/ibm-i-agent-1801-docs",
+      "ref": "origin/main",
+      "commit": "985661344b61f8fc18840ce298bb6c40d3fc9b06",
+      "committed": "2026-10-22T12:33:44-05:00",
+      "content": "docs=70ca23f4ff1da2f801311b724d6d683f4f3a0e8d static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=2ee95cc7de2f38551be1ff38f8260c230ca267d9",
+      "format": "detect"
+    },
+    "ibm-i-agent-2101-docs": {
+      "repo": "smatechnologies/ibm-i-agent-2101-docs",
+      "ref": "origin/main",
+      "commit": "f4fae35ecddd8626cdeb52ee7f49c228177721ef",
+      "committed": "2026-10-22T12:33:38-05:00",
+      "content": "docs=ecdd69d5ea66f64b0149473bacb9e38ef00dc120 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=915953dc5970f494088dae3f84df61ee6c0cdfc8",
+      "format": "detect"
+    },
+    "jaspersoft-connector-docs": {
+      "repo": "smatechnologies/jaspersoft-connector-docs",
+      "ref": "origin/main",
+      "commit": "63ca43f12bac7309cc7eccb7faafd5ad52c0f472",
+      "committed": "2026-10-22T13:53:27-05:00",
+      "content": "docs=469b61de4b5c13e2881c4674966d9219d30e1452 static=e013965796d319d9bd8677c56360db457f93c782 sidebars.js=cbc1dbfb50cbc7f42b1d6144a3718c6fefe9c404",
+      "format": "mdx"
+    },
+    "java-agent-docs": {
+      "repo": "smatechnologies/java-agent-docs",
+      "ref": "origin/main",
+      "commit": "710e8864e986ae8c8ec0c3f2f0471150650eadb4",
+      "committed": "2026-12-04T08:37:08-06:00",
+      "content": "docs=bf5d8c802ce75435e51157b45df4bc0d30866c12 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=5330a2c6ef668b84d221cbf8140179c31fe5a734",
+      "format": "mdx"
+    },
+    "jboss-connector-docs": {
+      "repo": "smatechnologies/jboss-connector-docs",
+      "ref": "origin/main",
+      "commit": "9bbac81614f4076687c80690e364b8ffa0d8480e",
+      "committed": "2026-12-04T08:10:17-06:00",
+      "content": "docs=ccc6c6ece0d853542b0e0c71e87605c0ecb0d9ee static=7c5e696a0703843f234d8627767a1472218f20bb sidebars.js=40fbe9610bacb023d30a39521bf5c7e93ce27dca",
+      "format": "mdx"
+    },
+    "knowledge-base-docs": {
+      "repo": "smatechnologies/knowledge-base-docs",
+      "ref": "origin/main",
+      "commit": "3cf6e573ef9cc1a29fc61a1d969bd6d3678e4ff3",
+      "committed": "2024-04-04T10:24:14-05:00",
+      "content": "docs=94048d71cb0b5f4b514b56ce13270109783de154 static=f87eae4e9b9e2e1d938b2bff6a70537c22fc8ffb sidebars.js=703298a59fd3a85ba3d5b53046b9869b33dda670",
+      "format": "mdx"
+    },
+    "mcp-agent-docs": {
+      "repo": "smatechnologies/mcp-agent-docs",
+      "ref": "origin/main",
+      "commit": "860f07e4e3e8c0dcc7f226985bb062a7224b3963",
+      "committed": "2026-10-26T15:27:12-05:00",
+      "content": "docs=53d90bb8ccc2d52070a886225cdad650810f3777 static=b86b1f60724fd96855d98f61352b572d21454295 sidebars.js=6b225eb2ce0b1a2ceaf0a9659d2b8faf506e88ac",
+      "format": "detect"
+    },
+    "mft-agent-docs": {
+      "repo": "smatechnologies/mft-agent-docs",
+      "ref": "origin/main",
+      "commit": "705c7a85ab74f3f1a4da9f57797d91094bd3779a",
+      "committed": "2026-12-07T12:15:48-06:00",
+      "content": "docs=7b926756aaa24439e8e5b6944eb4cd8c30015be4 static=9ca6fae78a25d68ed99bedc73cc3857177c19ca4 sidebars.js=3dee57c9ab193563777b34f7ba028cee41240512",
+      "format": "md"
+    },
+    "opcon-rpa-docs": {
+      "repo": "smatechnologies/opcon-rpa-docs",
+      "ref": "origin/main",
+      "commit": "4e4057ab25ea9c7931d10603ca483cd3cf2fdd1d",
+      "committed": "2026-11-23T10:44:12-06:00",
+      "content": "docs=508aba422df0a970f154e4765cdd7d2ac77d3240 static=d8ba9255f9e5422d501e7201e1098877da24b9c7 sidebars.js=ea4cfecb5dcc5088d2b9f6f2e72ef29b928db636",
+      "format": "mdx"
+    },
+    "os2200-agent-docs": {
+      "repo": "smatechnologies/os2200-agent-docs",
+      "ref": "origin/main",
+      "commit": "ef6e11ea762d83fb2c0a63c74afb549aebc9f5d9",
+      "committed": "2026-10-22T13:54:00-05:00",
+      "content": "docs=6fa0b6a9e218014bcc20c09e52eed03abfd4facd static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=8e36a071de66b1b5e5078c8c025cbd8ad956bf81",
+      "format": "detect"
+    },
+    "sap-agent-docs": {
+      "repo": "smatechnologies/sap-agent-docs",
+      "ref": "origin/main",
+      "commit": "86ced01738df4381e050c90988ab3082d78f7de4",
+      "committed": "2026-12-04T09:41:34-06:00",
+      "content": "docs=6e6af93b23a2beb5f23c5e27ce617ae5a078d6c7 static=bed863109b7691f8d805e1b0171ff824a285ad5d sidebars.js=5fa90f9f75c3a90188b10c041aed528876c12155",
+      "format": "detect"
+    },
+    "sap-bw-agent-docs": {
+      "repo": "smatechnologies/sap-bw-agent-docs",
+      "ref": "origin/main",
+      "commit": "077d6e8e485fce335c93fedd65d54eaf9ad7ea92",
+      "committed": "2026-12-04T09:36:57-06:00",
+      "content": "docs=3c8f57d45a3c37442e50f4cd1764a2628f6a7c20 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=8dbdfd55b49fd77d43ae5376bcf9b147dbd7fad0",
+      "format": "detect"
+    },
+    "sap-data-services-docs": {
+      "repo": "smatechnologies/sap-data-services-docs",
+      "ref": "origin/main",
+      "commit": "15c0ad8bea153244cc5b58a2d98d304cef0a6d5e",
+      "committed": "2026-10-22T13:55:31-05:00",
+      "content": "docs=e20ab961c2a755e895735e54f5592f2a48eed0ae static=a2d8a6431c5c3bdd0c55397673c2d658c7725f8f sidebars.js=620ab01bc6423b3eaa8e22a2a57af4a6df08519a",
+      "format": "mdx"
+    },
+    "sql-agent-docs": {
+      "repo": "smatechnologies/sql-agent-docs",
+      "ref": "origin/main",
+      "commit": "a94d7d8db6817cd877b60b2d53a037d37435dc2b",
+      "committed": "2026-12-04T09:29:14-06:00",
+      "content": "docs=e1c86a7945f6e3d1a3e662b6f928f2d1b7555b19 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=813e957e8ffeb03ffc11d024763d0c3b7a4783ba",
+      "format": "mdx"
+    },
+    "tuxedo-art-agent-docs": {
+      "repo": "smatechnologies/tuxedo-art-agent-docs",
+      "ref": "origin/main",
+      "commit": "f992b0113d3d73e1ad4a7d2b7987094f23fd2017",
+      "committed": "2026-12-04T09:52:35-06:00",
+      "content": "docs=6163b79ca6d18adacadf726fa48bd4563f0bde43 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=a0c62b73c91ebce41135daa6c8b4990438bb01d2",
+      "format": "mdx"
+    },
+    "unix-agent-docs": {
+      "repo": "smatechnologies/unix-agent-docs",
+      "ref": "origin/main",
+      "commit": "834e77724c98b3c9af487b8672eff715bd35ed91",
+      "committed": "2026-11-23T16:16:38-06:00",
+      "content": "docs=1fd61a229450ac91ffee342ba0ac19e00eb3400c static=3357fff6a52f9c2630f758b4531e62866d64de0b sidebars.js=387281126e289d4e5686bad7a1e586866192b6c5",
+      "format": "md"
+    },
+    "windows-agent-docs": {
+      "repo": "smatechnologies/windows-agent-docs",
+      "ref": "origin/main",
+      "commit": "23d8ee23335f3f0459b9953bb39234c8c4c5c1a7",
+      "committed": "2026-12-01T13:26:33-06:00",
+      "content": "docs=54ff2ff930e68661106981c86c8cc69da4faf9e5 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=73017ee19c31aa611f6210c1b0838965e1c8e427",
+      "format": "md"
+    },
+    "zos-agent-docs": {
+      "repo": "smatechnologies/zos-agent-docs",
+      "ref": "origin/main",
+      "commit": "026758383567667dd02546825ba39890f702b875",
+      "committed": "2026-12-04T09:40:33-06:00",
+      "content": "docs=2bb26445c2cd59e417681cb86987d3719e467c44 static=101bd107652acf0580b193afea65e936c1764e3d sidebars.js=df4e21c12d242d8a8bbb9af333245b85182f87de",
+      "format": "mdx"
+    },
+    "asysco-amt-connector-docs": {
+      "repo": "smatechnologies/asysco-amt-connector-docs",
+      "ref": "origin/main",
+      "commit": "dfe2733a87b05ab6c9d5fa0d18d625a2c65dbed6",
+      "committed": "2026-10-22T13:09:16-05:00",
+      "content": "docs=e3c36ed28aaba2fd74b28980a68f244f8101f02f static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=19d8b9044510f14d18e54616338a83526db1aeda",
+      "format": "md"
+    },
+    "awsec2-connector-docs": {
+      "repo": "smatechnologies/awsec2-connector-docs",
+      "ref": "origin/main",
+      "commit": "38d0b150aab48635346e8be66303da222771a66d",
+      "committed": "2026-10-22T13:08:58-05:00",
+      "content": "docs=c75274f3c57e0989dcf23c8e1a368b9953826728 static=9bec3705210a48f08d475cda6c5135be5da5db41 sidebars.js=fc509774bc23449aa971f2769a566c8c85187d6f",
+      "format": "mdx"
+    },
+    "azurestorage-connector-docs": {
+      "repo": "smatechnologies/azurestorage-connector-docs",
+      "ref": "origin/main",
+      "commit": "9482825267f3d3f136d83b19a1d18fa8dd34a890",
+      "committed": "2026-10-22T13:08:50-05:00",
+      "content": "docs=704b59a5090dc99874b239e568e32b70c60daba5 static=0d81b9973bf47ea3086038b2551d2042d8bae071 sidebars.js=e712ccb64fc13aaa8b4fd6c49b40e78dfe6479b0",
+      "format": "md"
+    },
+    "azurevm-connector-docs": {
+      "repo": "smatechnologies/azurevm-connector-docs",
+      "ref": "origin/main",
+      "commit": "3d7e531ad765643256ffb6840e55d12286f4552c",
+      "committed": "2026-10-22T13:08:42-05:00",
+      "content": "docs=6634b8ce8d2c5087ea44754cff99408ec029f8d0 static=bc90a515d4f48094526485e055c518bf569785dd sidebars.js=db5fb469bbf66e211892ad2685be80b3a21e4e5c",
+      "format": "mdx"
+    },
+    "cegid-cbr-connector-docs": {
+      "repo": "smatechnologies/cegid-cbr-connector-docs",
+      "ref": "origin/main",
+      "commit": "aa0f300c9b57b2b1215b1a5fb6b31f0969e69088",
+      "committed": "2026-10-22T13:08:34-05:00",
+      "content": "docs=d4aec6f06020572fa64eeea7a4e86daeb820b83c static=64f3b6a3a2c375f5b84d2c90e9f5529887373e01 sidebars.js=0f50d7854509f63dd7bce8a8246a55a54be49f1c",
+      "format": "mdx"
+    },
+    "cegid-orli-connector-docs": {
+      "repo": "smatechnologies/cegid-orli-connector-docs",
+      "ref": "origin/main",
+      "commit": "c178da4c813a19ceac3864ae4c347e3c03b1de86",
+      "committed": "2026-12-04T09:20:21-06:00",
+      "content": "docs=3ec5375e063300425feb5228990e8364302f601d static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=3f83ee59644e58e1a698e2a8b38e4dfa84c1c19e",
+      "format": "mdx"
+    },
+    "commvault-connector-docs": {
+      "repo": "smatechnologies/commvault-connector-docs",
+      "ref": "origin/main",
+      "commit": "f795879cbd7dccb765def041890b71dc54f44555",
+      "committed": "2026-10-22T13:57:37-05:00",
+      "content": "docs=5d153e000b51ad4369199c7c30879f167e438dbc static=ccde71312b0d461a356f3559abd1c4b2157bdbbe sidebars.js=eee6f883f21b242cb0440fa1dc235de5252c3841",
+      "format": "mdx"
+    },
+    "corelation-connector-docs": {
+      "repo": "smatechnologies/corelation-connector-docs",
+      "ref": "origin/main",
+      "commit": "4cee36307c76d33d2a58c2f31e0c4a49d16858f3",
+      "committed": "2026-12-04T08:54:54-06:00",
+      "content": "docs=7c27177893b6274737f3767dffec9316f9f4c934 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=bbfb408e1719195ef06e1b51ba029cc7828ad959",
+      "format": "mdx"
+    },
+    "episys-connector-docs": {
+      "repo": "smatechnologies/episys-connector-docs",
+      "ref": "origin/main",
+      "commit": "0407a84ba94dbc98e06df73350102f84bbfc83a8",
+      "committed": "2026-12-06T09:48:46-06:00",
+      "content": "docs=32afdb634a299e53830871fb2ee5f6409a924715 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=ac5fcb4d69af6a1f72bf8095db390e2591267d20",
+      "format": "mdx"
+    },
+    "fics-connector-docs": {
+      "repo": "smatechnologies/fics-connector-docs",
+      "ref": "origin/main",
+      "commit": "d81d44825b358dd6d84ae7f67ee136874114d926",
+      "committed": "2026-10-22T13:59:10-05:00",
+      "content": "docs=0d60af1a5501515754611920297b8f4a244bc85e static=8fad4de7d0da5cc436555eed70fc1d0b0ce9fa03 sidebars.js=99194cba62e7d65b6a4ba2c6af20b50f440c9e2a",
+      "format": "mdx"
+    },
+    "dna-connector-docs": {
+      "repo": "smatechnologies/dna-connector-docs",
+      "ref": "origin/main",
+      "commit": "352dbbe5c9fdb76bddfcc1b63ef7025eebbd7bee",
+      "committed": "2026-10-22T13:57:55-05:00",
+      "content": "docs=dd161a15821c408ff7105c169c8a3152b612656b static=cde0a4303d62c795714316719b8039578023a252 sidebars.js=9a4e0ed2161d64d1060ac059602f65067c64a0e8",
+      "format": "mdx"
+    },
+    "easyvista-connector-docs": {
+      "repo": "smatechnologies/easyvista-connector-docs",
+      "ref": "origin/main",
+      "commit": "f72f0fc189987d01faeaf7feedffe45ba8b1b18d",
+      "committed": "2026-10-22T13:58:56-05:00",
+      "content": "docs=c1f0af702af4a09cfcd5b567750bb0dffaf57325 static=18e1c12b24725d9b03bf3503d8254b72b12cb3e7 sidebars.js=0f50d7854509f63dd7bce8a8246a55a54be49f1c",
+      "format": "mdx"
+    },
+    "exigen-connector-docs": {
+      "repo": "smatechnologies/exigen-connector-docs",
+      "ref": "origin/main",
+      "commit": "061031cca1077eed699e0402623d11ed1ecfb10b",
+      "committed": "2026-10-22T13:59:03-05:00",
+      "content": "docs=e884113693b300592bfc3bcf00ccb08de9871588 static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=8b9dc96bd82b2a8f69d5cae827c0cf730fe90613",
+      "format": "mdx"
+    },
+    "jdedwards-connector-docs": {
+      "repo": "smatechnologies/jdedwards-connector-docs",
+      "ref": "origin/main",
+      "commit": "71674c61f98732e0a4a7ec633ac32a664bbd588e",
+      "committed": "2026-10-22T13:59:32-05:00",
+      "content": "docs=9653f819f093c102d6253e2fa1fe166d78d9dbc9 static=775148aac7302deb324897d3cbeb984324f4c04e sidebars.js=0f50d7854509f63dd7bce8a8246a55a54be49f1c",
+      "format": "mdx"
+    },
+    "peoplesoft-connector-docs": {
+      "repo": "smatechnologies/peoplesoft-connector-docs",
+      "ref": "origin/main",
+      "commit": "20e8af38904833f22447e6862d1c36a8cc3a2973",
+      "committed": "2026-10-22T13:58:28-05:00",
+      "content": "docs=97e080f57c5052499b65a31fd9aa236c83a5c176 static=f955c4ec342fab41b3c27df3bae0bef16bd7a74f sidebars.js=0f50d7854509f63dd7bce8a8246a55a54be49f1c",
+      "format": "mdx"
+    },
+    "sapbo-connector-docs": {
+      "repo": "smatechnologies/sapbo-connector-docs",
+      "ref": "origin/main",
+      "commit": "ee4c277b3df6d674067e845989a9fd82610dd5b5",
+      "committed": "2026-10-22T13:55:23-05:00",
+      "content": "docs=3ae8e45bbfde6d079d24205062237e4542c7a756 static=570b9be576e554a6768828bd98c4aaf7a48e6cc8 sidebars.js=b8259bca41a50b568f8b7fc8167857d66f526a50",
+      "format": "mdx"
+    },
+    "servicenow-connector-docs": {
+      "repo": "smatechnologies/servicenow-connector-docs",
+      "ref": "origin/main",
+      "commit": "a1e2cff1cecd74a5bb8583db76a1cf8bb0109e9c",
+      "committed": "2026-12-04T14:45:52+01:00",
+      "content": "docs=c800cada8782ff8607b137e7e4d5b5b71d533d9b static=71185df2ebb9d8f1ae40e3da660def24a7ac68de sidebars.js=b8259bca41a50b568f8b7fc8167857d66f526a50",
+      "format": "mdx"
+    },
+    "smart-email-docs": {
+      "repo": "smatechnologies/smart-email-docs",
+      "ref": "origin/main",
+      "commit": "457f5e66bd052b8c65a3879bb78162a745f22d45",
+      "committed": "2026-11-30T14:34:48-06:00",
+      "content": "docs=9b3c928827eaf5be9f0a8af2131c58ec690c51ab static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=9d2d8363c8b698ef9b96c968507bb78d8a487a44",
+      "format": "mdx"
+    },
+    "symphonysummit-connector-docs": {
+      "repo": "smatechnologies/symphonysummit-connector-docs",
+      "ref": "origin/main",
+      "commit": "d0bb976761ca6b348568b98840b0feac230c0c8e",
+      "committed": "2026-10-22T13:54:44-05:00",
+      "content": "docs=e4b9e881067069a3b69b2220f95550574d9f2b5b static=b35dd162405735a25db0dd06a0eb028acbcfdca4 sidebars.js=b8259bca41a50b568f8b7fc8167857d66f526a50",
+      "format": "mdx"
+    },
+    "unikix-connector-docs": {
+      "repo": "smatechnologies/unikix-connector-docs",
+      "ref": "origin/main",
+      "commit": "aeb204b0eba8f3d6fa8a611fcc40f4a607f8eb09",
+      "committed": "2026-10-22T13:54:26-05:00",
+      "content": "docs=c3f3045e8dbfdc64cd9f6af9ecc8c9d805b9832d static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=b8259bca41a50b568f8b7fc8167857d66f526a50",
+      "format": "mdx"
+    },
+    "vmware-connector-docs": {
+      "repo": "smatechnologies/vmware-connector-docs",
+      "ref": "origin/main",
+      "commit": "4e3811d72b6a72a3d0fafae6dd20679b0304a594",
+      "committed": "2026-10-22T13:54:18-05:00",
+      "content": "docs=3397a9939fa702537fa8932aac9741f63aa89d36 static=3b53ef8e8d85ddeff480f46820e731485c384bcf sidebars.js=33c68d9a1007b77688abebfb2ce62eac77b22ccb",
+      "format": "mdx"
+    },
+    "webservices-connector-docs": {
+      "repo": "smatechnologies/webservices-connector-docs",
+      "ref": "origin/main",
+      "commit": "a9c257d8152ad22d5f1500d7cb39bc7c4cb5165c",
+      "committed": "2026-12-06T12:24:49+01:00",
+      "content": "docs=c30909f521fc9d9957c550f77f101b900fc11188 static=74d9b3d358f2603e4645b60de788b7e0196c1c16 sidebars.js=f3e45519272de9c375af7227167bbbb140b79cd4",
+      "format": "mdx"
+    },
+    "wsus-connector-docs": {
+      "repo": "smatechnologies/wsus-connector-docs",
+      "ref": "origin/main",
+      "commit": "124b10365c3179d961be0f2472ad2f51b6a1048e",
+      "committed": "2026-10-22T13:51:47-05:00",
+      "content": "docs=c8869a081caff78dcb709822abd5fe2de858b52a static=6106151a10b28ffdca9e156176b5d530de8cf15c sidebars.js=77c9a6e337f67f6511a487ad377a5b075e5e3c2d",
+      "format": "mdx"
+    },
+    "xp2-connector-docs": {
+      "repo": "smatechnologies/xp2-connector-docs",
+      "ref": "origin/main",
+      "commit": "ae8a2fe0807a4e54ba7916b171f4fa5e87bfa217",
+      "committed": "2026-10-22T13:51:36-05:00",
+      "content": "docs=c2a22b45b155e84064cac607841b9f795bb98c7e static=9e4b324daf01123b5ecbf985e029cf2e8506c995 sidebars.js=b065059db1750daf970d77754a49b2a2f171c798",
+      "format": "mdx"
+    },
+    "ease-acs-docs": {
+      "repo": "smatechnologies/ease-acs-docs",
+      "ref": "origin/main",
+      "commit": "9b92fe5077a4c5c9380b06943acf1abc87e90608",
+      "committed": "2026-10-22T13:58:12-05:00",
+      "content": "docs=4e15bc077693b56ede22f3921724d8a3ecfd5135 static=a68d504ff916017efe5e54821e4673c981e2461e sidebars.js=2580b7c774f7d746f1aca794c2917cfd36cd0ded",
+      "format": "mdx"
+    },
+    "asyscoamt-acs-docs": {
+      "repo": "smatechnologies/asyscoamt-acs-docs",
+      "ref": "origin/main",
+      "commit": "cd4ca7f46036705981ab8600d227c8f2c64d2f35",
+      "committed": "2026-10-22T13:09:06-05:00",
+      "content": "docs=f0acd447d184e0d5738cdb25f7945c9916d37c1e static=c5085fc38c349012ff73be71b3801527125c9576 sidebars.js=d59d22e2137dd06831daf1239b4d4c0bee3b0c99",
+      "format": "mdx"
+    },
+    "webservices-acs-docs": {
+      "repo": "smatechnologies/webservices-acs-docs",
+      "ref": "origin/main",
+      "commit": "0a4ce64b86d66db3fff2a2fce1b87f96b4ef723b",
+      "committed": "2026-12-03T06:42:10+01:00",
+      "content": "docs=2f4b6f73e7600feed0533ef3c2d2d7395e79fe8b static=8271b406f1cb67bd764417081233fe68631fbf45 sidebars.js=d1295a427bddf75a4f05f3c34e5cb10531888192",
+      "format": "mdx"
+    },
+    "acs-kubernetes-docs": {
+      "repo": "smatechnologies/acs-kubernetes-docs",
+      "ref": "origin/main",
+      "commit": "1b43120472a58163b48b94865fbea9be49bb8408",
+      "committed": "2026-10-22T13:08:04-05:00",
+      "content": "docs=b55b1eef1fa9806584e11044c1670f6578402896 static=842c0282cf603753ed9dbcbe8b359b7e22288629 sidebars.js=2a494be80a48c0e6c0797d8280d2cc688f25698c",
+      "format": "mdx"
+    },
+    "acs-fiservdna-docs": {
+      "repo": "smatechnologies/acs-fiservdna-docs",
+      "ref": "origin/main",
+      "commit": "574b6c0d264c4185df17dd9339e4d0ce82d5fa2b",
+      "committed": "2026-10-22T13:57:30-05:00",
+      "content": "docs=e2f52747544bfa94aca19106d3f7125194282990 static=04d6ad0c7098b5d60000f7314aad69a543cac365 sidebars.js=21b10860749ae52db68d91403495a7b4fb63cfe4",
+      "format": "mdx"
+    },
+    "acs-fiservccm-docs": {
+      "repo": "smatechnologies/acs-fiservccm-docs",
+      "ref": "origin/main",
+      "commit": "99b74500ed3e11fbea611bb09106eb3aa8cfe7cc",
+      "committed": "2026-10-22T13:57:22-05:00",
+      "content": "docs=18f3f791144e94d899c852fc003b35a7dc425d98 static=003800597a0075df51801e78ae0cc669f0a95bea sidebars.js=9549df11382ef78349eecf07bd38cbdf1bbdebb0",
+      "format": "mdx"
+    },
+    "informatica-onprem-acs-docs": {
+      "repo": "smatechnologies/informatica-onprem-acs-docs",
+      "ref": "origin/main",
+      "commit": "f0fca0688f4729c81ba9adb57ad26e1d1b1379e4",
+      "committed": "2026-10-22T13:08:26-05:00",
+      "content": "docs=da59e3928b1cf2624f9ec9e7db5e7a6606673c5b static=9414af1d1db712384ecdd6b52409717939f37f05 sidebars.js=15dbbd3e5b54e0f90f4b75259b129a353b13b906",
+      "format": "mdx"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+# Docs repos: on every PR that touches content/ or docs-sync/, checks that content/ is still a
+# verbatim copy of the docs repos at the commits docs-sync/sources.json pins, and that
+# docs-sync/repos.json and app/docusaurus.config.js list the same repos. A page is changed in its
+# own docs repo, never here. See docs-sync/README.md.
+
+name: Verify docs mirror
+
+on:
+  pull_request:
+    paths:
+      - 'content/**'
+      - 'docs-sync/**'
+      - 'app/docusaurus.config.js'
+      - '.gitattributes'
+      - '.gitignore'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node docs-sync/scripts/sync.mjs --verify
