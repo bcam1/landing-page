@@ -1,0 +1,152 @@
+# Docs repos: brings in the updates from the docs repos. Run it by hand from the Actions tab, or
+# from the link in the "Docs repo updates waiting" issue that the daily check keeps.
+#
+# It copies the repos whose content changed into content/, checks the copy, commits to the
+# sync/docs-repos branch, and builds the site. It does not open the PR itself: the run's summary,
+# and the issue, have a link that opens the PR form already filled in. If that PR is already open,
+# the run updates it instead. It never force-pushes and never merges -- merging the PR is what
+# publishes, because a push to main runs deploy.yml.
+#
+# Pushes made with GITHUB_TOKEN do not start other workflows, so the build that proves the PR
+# works runs here.
+
+name: Sync docs repos
+
+on:
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: Docs repo ids to sync, comma-separated (blank for all)
+        required: false
+        default: ''
+      everything:
+        description: Re-copy every repo, even if it has not changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: docs-sync
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  UPDATES_ASSIGNEE: ${{ vars.UPDATES_ASSIGNEE }}
+  DOCS_SYNC_TOKEN_CONTINUOUS_GHE: ${{ secrets.DOCS_SYNC_TOKEN_CONTINUOUS_GHE }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      # One branch for every update until it is merged. After a merge it carries on from main.
+      - name: Check out the sync branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git rev-parse --verify --quiet origin/sync/docs-repos >/dev/null; then
+            git checkout -q -B sync/docs-repos origin/sync/docs-repos
+            git merge --no-edit -q origin/main
+          else
+            git checkout -q -b sync/docs-repos origin/main
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/cache@v4
+        with:
+          path: docs-sync/.cache/repos
+          key: docs-sync-repos-${{ github.run_id }}
+          restore-keys: docs-sync-repos-
+
+      - name: Sync
+        id: sync
+        env:
+          REPOS: ${{ inputs.repos }}
+          EVERYTHING: ${{ inputs.everything }}
+        run: |
+          set +e
+          args="--report $RUNNER_TEMP/updated.json"
+          [ "$EVERYTHING" = "true" ] || args="$args --changed"
+          [ -n "$REPOS" ] && args="$args --only $REPOS"
+          node docs-sync/scripts/sync.mjs $args
+          rc=$?
+          echo "failed=$([ $rc -eq 0 ] && echo false || echo true)" >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain -- content docs-sync/sources.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the copy
+        if: steps.sync.outputs.changed == 'true'
+        run: node docs-sync/scripts/sync.mjs --verify
+
+      # Commit before the build: patch-content.sh changes the build's copy of content/, and that
+      # must never be committed.
+      - name: Commit to sync/docs-repos
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          ids=$(node -e 'console.log(require(process.argv[1]).map((u) => u.id).join(", "))' "$RUNNER_TEMP/updated.json")
+          body=$(node -e 'for (const u of require(process.argv[1])) console.log(`${u.id}: ${u.repo} ${(u.from ?? "new").slice(0, 7)}..${u.to.slice(0, 7)}`)' "$RUNNER_TEMP/updated.json")
+          git add -A content docs-sync/sources.json
+          git commit -q -m "Docs: sync $ids from the docs repos" -m "$body"
+
+      - name: Build the site
+        id: build
+        if: steps.sync.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          bash patch-content.sh
+          cd app
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Push to sync/docs-repos
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git push -q origin sync/docs-repos:sync/docs-repos
+          git fetch -q origin
+
+      - name: Update the open PR, if there is one
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          BUILD: ${{ steps.build.outcome == 'success' && 'passed' || 'failed' }}
+          SYNC_FAILED: ${{ steps.sync.outputs.failed }}
+        run: |
+          pr=$(gh pr list --head sync/docs-repos --state open --json number --jq '.[0].number // empty')
+          if [ -n "$pr" ]; then
+            flags=""
+            [ "$SYNC_FAILED" = "true" ] && flags="--sync-failed"
+            node docs-sync/scripts/sync-pr-body.mjs --base origin/main --build "$BUILD" --run "$RUN_URL" $flags > "$RUNNER_TEMP/body.md"
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      # What is still waiting after this run (with repos set, the ones it skipped), then the
+      # issue and this run's summary, which carry the link to open the PR.
+      - name: Update the updates issue
+        env:
+          SYNC_FAILED: ${{ steps.sync.outputs.failed }}
+        run: |
+          node docs-sync/scripts/sync.mjs --check --report "$RUNNER_TEMP/pending.json" || true
+          flags=""
+          [ "$SYNC_FAILED" = "true" ] && flags="--sync-failed"
+          node docs-sync/scripts/updates-issue.mjs --event sync --run "$RUN_URL" --pending "$RUNNER_TEMP/pending.json" $flags
+
+      - name: Fail the run if a repo failed to sync or the build broke
+        if: steps.sync.outputs.failed == 'true' || steps.build.outcome == 'failure'
+        run: |
+          echo "::error::Sync failed: ${{ steps.sync.outputs.failed }}. Build: ${{ steps.build.outcome }}."
+          exit 1

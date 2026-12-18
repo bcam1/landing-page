@@ -1,0 +1,4 @@
+# content/ is a byte-for-byte mirror of the docs repos (docs-sync/README.md). Never convert line
+# endings or route it through LFS, so each folder's git tree is identical to its source repo's,
+# which is what `sync.mjs --verify` checks.
+/content/** -text -filter

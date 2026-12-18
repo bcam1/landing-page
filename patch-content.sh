@@ -1,9 +1,28 @@
 #!/bin/bash
 # patch-content.sh
-# Applies fixes to Azure-downloaded content required for the Docusaurus 3 build.
-# Run this after azcopy populates app/ and content/ directories.
+# Applies the fixes the docs repos' content needs for the Docusaurus 3 build.
+# content/ is committed as a verbatim mirror of the docs repos (docs-sync/README.md); this script
+# changes the build's own copy and is run before every build. Never commit what it changes:
+# `node docs-sync/scripts/sync.mjs --verify` fails if content/ differs from the docs repos.
 
 set -e
+
+echo "Staging opcon-docs versions from the mirror..."
+
+# Docusaurus reads a plugin's versions from <id>_versioned_docs, <id>_versioned_sidebars and
+# <id>_versions.json next to docusaurus.config.js. docs-sync mirrors them with the rest of
+# opcon-docs, under content/; copy them into app/ for the build.
+VERSIONED_SRC="content/smatechnologies/opcon-docs"
+if [ -f "$VERSIONED_SRC/versions.json" ]; then
+  rm -rf app/opcon-docs_versioned_docs app/opcon-docs_versioned_sidebars
+  cp -R "$VERSIONED_SRC/versioned_docs" app/opcon-docs_versioned_docs
+  cp -R "$VERSIONED_SRC/versioned_sidebars" app/opcon-docs_versioned_sidebars
+  cp "$VERSIONED_SRC/versions.json" app/opcon-docs_versions.json
+  echo "  Staged: $(tr -d '[:space:]' < app/opcon-docs_versions.json)"
+else
+  echo "  $VERSIONED_SRC/versions.json is missing. Run: node docs-sync/scripts/sync.mjs --only opcon-docs" >&2
+  exit 1
+fi
 
 echo "Patching versioned sidebar names for Docusaurus 3 compatibility..."
 

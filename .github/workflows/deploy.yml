@@ -14,19 +14,16 @@ jobs:
       - uses: kheiakiyama/install-azcopy-action@v1
         with:
           version: 'v10'
-      - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/content/smatechnologies/?${{ secrets.HELP_CONTENT_TOKEN }}' './content/' --recursive
-        continue-on-error: true
-      - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/content/smatechnologies/?${{ secrets.HELP_CONTENT_TOKEN }}' './content/' --recursive --overwrite=false
-        continue-on-error: false
-      - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/versioned-content/*?${{ secrets.HELP_CONTENT_TOKEN }}' './app/' --recursive
-        continue-on-error: true
-      - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/versioned-content/*?${{ secrets.HELP_CONTENT_TOKEN }}' './app/' --recursive --overwrite=false
-        continue-on-error: false
+      # The docs come from git: content/ is the docs-sync mirror of every docs repo, pinned in
+      # docs-sync/sources.json and brought in by the sync PR (docs-sync/README.md). Only the API
+      # reference is still downloaded.
+      - name: Check content/ is the docs repos' content, unedited
+        run: node docs-sync/scripts/sync.mjs --verify
       - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/api/*?${{ secrets.HELP_CONTENT_TOKEN }}' './api/'
         continue-on-error: true
       - run: azcopy_v10 copy '${{ secrets.HELP_CONTENT_URL }}/api/*?${{ secrets.HELP_CONTENT_TOKEN }}' './api/' --overwrite=false
         continue-on-error: false
-      - name: Patch downloaded content for Docusaurus 3 compatibility
+      - name: Stage the opcon-docs versions and patch content for Docusaurus 3
         run: bash patch-content.sh
       - run: tree
       - uses: docker/login-action@v2
