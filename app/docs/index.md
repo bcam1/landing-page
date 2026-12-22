@@ -9,6 +9,7 @@ title: 'Home'
 
 | Release Date | Name | Type | Release Notes |
 |:---:|:---:|:---:|:---:|
+| December 22, 2026 | OpCon 23.0.15 | On-Prem | [Release Notes](https://help.smatechnologies.com/opcon/core/v23.0/release-notes#opcon-23015) |
 | December 16, 2026 | Deploy 26.0.7 | Product | [Release Notes](https://help.smatechnologies.com/opcon/deploy/release-notes) |
 | December 15, 2026 | VMWare Connector 27.0.0 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/vmware/release-notes) |
 | December 15, 2026 | Fiserv DNA Connector 26.0.1 | Connector | [Release Notes](https://help.smatechnologies.com/opcon/connectors/fiserv-dna/release-notes) |
